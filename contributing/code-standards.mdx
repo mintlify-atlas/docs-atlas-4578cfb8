@@ -1,0 +1,78 @@
+---
+title: "Code and output standards for Hello World programs"
+description: "Each Hello World file must output exactly the string Hello World using the simplest idiomatic approach — no user prompts, extra output, or added complexity."
+---
+
+Each file in the collection is a self-contained program that demonstrates the most fundamental operation in its language: printing a string to standard output. Because the collection spans over a thousand languages, strict output requirements and a preference for simplicity are what keep every entry comparable and useful as a reference.
+
+## Output requirements
+
+Your program must print exactly the string `Hello World` — no more, no less.
+
+- The output must be `Hello World` with a capital H, capital W, and a single space between the two words.
+- Do not print anything before or after `Hello World` (no banners, version strings, prompts, or blank lines added by your code).
+- A trailing newline is acceptable only when the language's standard output mechanism adds one automatically. Do not add a second newline explicitly.
+
+Programs that produce any output other than `Hello World` (plus an optional trailing newline) will be rejected during review.
+
+## Simplicity
+
+Use the simplest, most idiomatic way to print a string in the language. The goal of each file is to show a newcomer the most direct path to output in that language — not to demonstrate advanced features.
+
+- Do not prompt for or read user input.
+- Do not wrap the output in error handling, loops, or conditionals unless they are genuinely required by the language.
+- Do not import libraries that are not needed to print a string.
+
+<Tabs>
+  <Tab title="Good example">
+    A single, idiomatic print statement — nothing else:
+
+    ```python
+    print("Hello World")
+    ```
+
+    This is the entire file. No imports, no `if __name__ == "__main__"` guard, no comments.
+  </Tab>
+  <Tab title="Bad example">
+    An overly complex approach that obscures the basic operation:
+
+    ```python
+    import sys
+
+    def main():
+        message = "Hello" + " " + "World"
+        sys.stdout.write(message + "\n")
+        sys.stdout.flush()
+
+    if __name__ == "__main__":
+        main()
+    ```
+
+    This adds indirection that makes it harder to see what the program actually does, and imports a module unnecessarily.
+  </Tab>
+</Tabs>
+
+## Testing your program
+
+Before opening a pull request, run your program and inspect its output carefully.
+
+```bash
+# Example for a shell-executed language
+python p/Python.py
+```
+
+Pipe the output through a hex dump if you want to confirm there are no hidden characters:
+
+```bash
+python p/Python.py | xxd | head
+```
+
+You should see `Hello World` followed by `0a` (a newline) and nothing else.
+
+<Tip>
+  [tio.run](https://tio.run) supports hundreds of languages and runs entirely in your browser. Paste your program, run it, and confirm the output reads `Hello World` before submitting your PR — no local runtime required.
+</Tip>
+
+<Note>
+  Pull requests where the program produces extra output, requires user input to run, or uses a needlessly complex approach will be closed with a request to simplify. When in doubt, aim for the shortest correct program the language allows.
+</Note>

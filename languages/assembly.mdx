@@ -1,0 +1,101 @@
+---
+title: "Assembly Hello World programs: x86, ARM, MIPS and more"
+description: "Hello World in x86 NASM Linux, ARM, MIPS, and 30+ other assembly dialects — with real source code and notes on architecture differences in the collection."
+---
+
+Assembly language sits closer to the hardware than any other programming language in this collection. Rather than describing what you want a program to do, assembly describes exactly which CPU instructions to execute, which registers to load, and which system calls to invoke. Because every CPU architecture has its own instruction set, a Hello World program for an x86 Linux machine looks nothing like the equivalent for an ARM microcontroller or a MIPS processor. The Hello World collection includes over 40 distinct assembly variants to reflect this diversity.
+
+## Assembly variants in the collection
+
+The repository contains Hello World programs for a wide range of architectures and assemblers, including:
+
+| Variant                  | File                                    |
+| ------------------------ | --------------------------------------- |
+| x86 NASM Linux           | `a/Assembler NASM Linux.asm`            |
+| x86 NASM Linux 64-bit    | `a/Assembler NASM Linux64.asm`          |
+| x86 NASM Win32           | `a/Assembler NASM Win32.asm`            |
+| x86 NASM Win64           | `a/Assembler NASM Win64.asm`            |
+| x86 NASM macOS (Macho64) | `a/Assembler NASM Macho64.asm`          |
+| x86 NASM FreeBSD         | `a/Assembler NASM FreeBSD.asm`          |
+| x86 MASM Win32           | `a/Assembler MASM Win32.asm`            |
+| x86 MASM Win64           | `a/Assembler MASM Win64.asm`            |
+| x86 FASM Win32           | `a/Assembler FASM Win32.asm`            |
+| ARM (32-bit)             | `a/Assembler ARM.s`                     |
+| ARM AArch64              | `a/Assembler ARM aarch64.s`             |
+| MIPS                     | `a/Assembler MIPS.asm`                  |
+| RISC-V                   | `a/Assembler RISC-V.s`                  |
+| IBM 360                  | `a/Assembler IBM360.asm`                |
+| 6502                     | `a/Assembler 6502.asm`                  |
+| 6502 (Apple II)          | `a/Assembler 6502appleII.asm`           |
+| 6502 (Commodore 64)      | `a/Assembler 6502c64.asm`               |
+| Z80 (ZX Spectrum)        | `a/Assembler Z80 zxspectrum.asm`        |
+| Z80 (TI-83 calculator)   | `a/Assembler Z80 TI83calculator.asm`    |
+| Atari 2600               | `a/Assembler Atari 2600.asm`            |
+| PDP-11                   | `a/Assembler pdp11 palx.palx`           |
+| And more                 | See `a/` directory for the full list    |
+
+## Hello World examples
+
+The three examples below are taken directly from the repository source files and represent three distinct instruction set architectures.
+
+<CodeGroup>
+
+```nasm a/Assembler NASM Linux.asm
+section	.text
+    global _start		
+
+_start:			
+
+	xor	ebx,ebx 
+	mov	ecx,msg	
+	lea	edx,[ebx+len]
+	lea	eax,[ebx+4]
+	inc	ebx
+	int	0x80	
+
+	xor	eax, eax
+	inc	eax	
+	int	0x80	
+
+section	.rodata
+
+msg	db	'Hello World',0xa
+len	equ	$ - msg
+```
+
+```asm a/Assembler ARM.s
+.data
+message:                .asciz "Hello World"
+len = .-message
+
+.text
+.global main
+main:
+    mov r0, #1  
+    ldr r1, =message
+    ldr r2, =len
+    mov r7, #4    
+    swi 0           
+
+    mov r7, #1
+    swi 0
+    bx lr
+```
+
+```asm a/Assembler MIPS.asm
+.data
+    hw:        .asciiz        "Hello World"
+.text
+main:
+    la $a0, hw  
+    li $v0, 4      
+    syscall
+    li $v0, 10  
+    syscall    
+```
+
+</CodeGroup>
+
+<Info>
+  **File naming convention**: Assembly files follow the pattern `Assembler <Dialect> <Target>.asm` or `.s`. The name encodes the assembler (NASM, MASM, FASM), the target operating system or architecture, and the bitness where relevant — for example, `Assembler NASM Linux64.asm` vs. `Assembler NASM Win32.asm`. Files ending in `.s` use GNU Assembler (GAS) syntax, common for ARM and RISC-V targets.
+</Info>

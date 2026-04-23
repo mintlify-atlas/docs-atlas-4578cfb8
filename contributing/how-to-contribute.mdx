@@ -1,0 +1,76 @@
+---
+title: "How to contribute a new programming language to Hello World"
+description: "Step-by-step guide to adding a Hello World program: fork the repo, name your file correctly, verify output, update the README, and open a pull request."
+---
+
+The Hello World collection is entirely community-driven — every language in the repository was added by a contributor just like you. Whether you want to add a brand-new language or improve an existing entry, the process is straightforward and follows a small set of conventions that keep the collection consistent and easy to navigate.
+
+## Contribution steps
+
+<Steps>
+  <Step title="Fork and clone the repository">
+    Start by forking the repository on GitHub, then clone your fork locally:
+
+    ```bash
+    git clone https://github.com/leachim6/hello-world.git
+    cd hello-world
+    ```
+
+    Create a new branch for your contribution before making any changes.
+  </Step>
+
+  <Step title="Create your Hello World file">
+    Name your file after the language and place it in the subdirectory that matches the first letter of the language name. The directory structure follows the pattern `/<letter>/<LanguageName>.<extension>`.
+
+    For example, a Python file goes in `p/Python.py`, and a JavaScript file goes in `j/JavaScript.js`.
+
+    A few naming rules to keep in mind:
+
+    - Use the full language name, not an abbreviation (`JavaScript.js`, not `JS.js`)
+    - Use spaces instead of hyphens or underscores (`Objective C.m`, not `Objective-C.m`)
+    - Use sentence case for the language name
+
+    If the language name contains characters that Windows cannot display in a filename, substitute them using the [special character table](/contributing/naming-conventions#special-character-substitutions).
+  </Step>
+
+  <Step title="Test your program">
+    Run your program and confirm that it outputs exactly `Hello World` — nothing more, nothing less. No extra blank lines, no prompts, no banners.
+
+    If you don't have the language's runtime installed locally, [tio.run](https://tio.run) supports hundreds of languages and lets you test programs directly in your browser without any setup.
+  </Step>
+
+  <Step title="Update the README">
+    The README contains a generated list of all languages. After adding your file, regenerate it by running the update script from the repository root:
+
+    ```bash
+    python update_list.py
+    ```
+
+    This rewrites the language list section of `readme.md` to include your new entry. Commit both the new Hello World file and the updated `readme.md` together.
+  </Step>
+
+  <Step title="Open a pull request">
+    Push your branch to your fork and open a pull request against the `main` branch of `leachim6/hello-world`. Fill out every item in the PR checklist that appears automatically in the description.
+
+    Include a link to the programming language's official website or a reputable reference page so maintainers can verify the language exists and that your file follows its conventions.
+  </Step>
+</Steps>
+
+## Pull request checklist
+
+Every pull request that adds a language must satisfy all of the following before it will be merged:
+
+- The code displays `Hello World` (use [tio.run](https://tio.run) to verify if needed)
+- You have no association with the language (see the [conflict of interest policy](/contributing/conflict-of-interest))
+- There are no copyright issues with the code
+- The language has not already been added to the repository
+- You have updated the README by running `python update_list.py`
+- A link to the programming language is included in the PR description
+
+## Automated README updates
+
+You do not need to regenerate the README after your PR is merged — that step is only required before you open the PR. Once a pull request lands on `main`, a GitHub Actions workflow ([`update_readme.yml`](https://github.com/leachim6/hello-world/blob/main/.github/workflows/update_readme.yml)) automatically runs `python update_list.py` and amends the merge commit with the refreshed language list. This keeps the README in sync without requiring contributors to rebase or push additional commits.
+
+<Tip>
+  [tio.run](https://tio.run) is a free, browser-based interpreter that supports hundreds of languages. It is the fastest way to verify that your program outputs exactly `Hello World` without installing a new runtime locally.
+</Tip>

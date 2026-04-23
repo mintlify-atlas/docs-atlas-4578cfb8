@@ -1,0 +1,53 @@
+---
+title: "Hello World: The universal programming language collection"
+description: "A community-driven repository of Hello World programs in 1,009+ programming languages, organized alphabetically, MIT licensed, and open to new contributions."
+---
+
+Hello World is one of the oldest traditions in programming — the first program most developers write in any new language. This collection gathers those programs in one place, giving you a fast reference for syntax, output format, and the minimal structure required to get a language running.
+
+## What is this collection?
+
+The leachim6/hello-world repository is a community-curated archive containing Hello World programs in over **1,009 programming languages**. It spans everything from widely-used languages like Python, C, and JavaScript to esoteric experiments like Malbolge, Brainfuck, and Chef, as well as historical languages, assembly dialects, and domain-specific tools.
+
+The project is open-source and released under the **MIT license**, which means you're free to use, copy, and adapt any program in the collection. Contributions are accepted through pull requests — new languages are added regularly as contributors discover gaps in the list or new languages emerge.
+
+## How is it organized?
+
+Files are stored in a flat alphabetical directory structure. Each language lives in a folder named after the first letter of the language, and the file itself is named after the language with the appropriate file extension:
+
+```
+/<letter>/<LanguageName>.<extension>
+```
+
+For example:
+
+| Language   | Path                  |
+| ---------- | --------------------- |
+| Python 3   | `p/Python 3.py`       |
+| C          | `c/C.c`               |
+| JavaScript | `j/JavaScript.js`     |
+| Rust       | `r/Rust.rs`           |
+| Go         | `g/Go.go`             |
+
+Language names use their canonical display form — not abbreviated too aggressively, and not too verbose. Spaces are preferred over hyphens or underscores in filenames (for example, `Objective C.m` rather than `Objective-C.m`).
+
+## How to use this collection
+
+<CardGroup cols={2}>
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Find your language, view the source, clone the repo, and run your first Hello World in minutes.
+  </Card>
+  <Card title="Language overview" icon="code" href="/languages/overview">
+    Browse languages by category — mainstream, assembly, esoteric, and scripting.
+  </Card>
+  <Card title="How to contribute" icon="code-pull-request" href="/contributing/how-to-contribute">
+    Add a missing language or improve an existing entry by following the contribution guide.
+  </Card>
+  <Card title="Full language list" icon="list" href="/reference/full-language-list">
+    See every language in the collection, listed alphabetically with links to their source files.
+  </Card>
+</CardGroup>
+
+<Note>
+  The language list in the README is generated automatically. A script called `update_list.py` reads the directory structure and rebuilds the list between the `<!--Languages start-->` and `<!--Languages end-->` markers. This script runs via GitHub Actions on every pull request, so you never need to update the README manually when adding a language.
+</Note>

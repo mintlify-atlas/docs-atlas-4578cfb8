@@ -1,0 +1,58 @@
+---
+title: "Language categories in the Hello World code collection"
+description: "How the 1,009+ Hello World programs are organized by category — mainstream, assembly, esoteric, and scripting — with approximate counts and directory structure."
+---
+
+The leachim6/hello-world project is a community-curated collection of Hello World programs spanning more than 1,009 programming languages. Languages are loosely grouped into four categories to help you navigate the repository and understand the breadth of the collection.
+
+<CardGroup cols={2}>
+  <Card title="Mainstream" icon="code" href="/languages/mainstream">
+    Widely-used compiled and interpreted languages such as Python, C, JavaScript, Rust, and Go.
+  </Card>
+  <Card title="Assembly" icon="cpu" href="/languages/assembly">
+    Low-level assembly dialects targeting x86 (NASM), ARM, MIPS, and other architectures.
+  </Card>
+  <Card title="Esoteric" icon="flask-conical" href="/languages/esoteric">
+    Joke and experimental languages like Brainfuck, LOLCODE, and Shakespeare that push the definition of programming.
+  </Card>
+  <Card title="Scripting" icon="terminal" href="/languages/scripting">
+    Shell and dynamic scripting languages including Bash, AWK, Perl, Ruby, and PowerShell.
+  </Card>
+</CardGroup>
+
+## Directory structure
+
+Every file in the repository follows a consistent naming convention. Programs are stored in a top-level directory named after the first letter of the language, with the file named after the language itself:
+
+```
+/<letter>/<LanguageName>.<extension>
+```
+
+For example:
+
+| Language              | Path                            |
+| --------------------- | ------------------------------- |
+| Python 3              | `p/Python 3.py`                 |
+| C                     | `c/C.c`                         |
+| JavaScript            | `j/JavaScript.js`               |
+| Rust                  | `r/Rust.rs`                     |
+| Go                    | `g/Go.go`                       |
+| Bash                  | `b/Bash.bash`                   |
+| Brainfuck             | `b/Brainfuck.bf`                |
+| Assembler NASM Linux  | `a/Assembler NASM Linux.asm`    |
+
+When a language name contains spaces, the filename preserves those spaces exactly.
+
+## Approximate counts by category
+
+| Category   | Approximate count | Example languages                    |
+| ---------- | ----------------- | ------------------------------------ |
+| Mainstream | ~600              | Python, C, Java, Rust, Go, C++       |
+| Scripting  | ~150              | Bash, Perl, Ruby, AWK, PowerShell    |
+| Esoteric   | ~200              | Brainfuck, LOLCODE, Shakespeare      |
+| Assembly   | ~40               | NASM x86, ARM, MIPS, RISC-V         |
+| **Total**  | **1,009+**        | Community-curated and growing        |
+
+<Note>
+  Counts are approximate and grow as community contributions are merged. See the [repository README](https://github.com/leachim6/hello-world) for the current total.
+</Note>

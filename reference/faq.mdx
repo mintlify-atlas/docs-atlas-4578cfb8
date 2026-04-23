@@ -1,0 +1,119 @@
+---
+title: "Frequently asked questions — Hello World collection"
+description: "Answers to common questions about the Hello World collection: required output format, contribution rules, naming conventions, and project maintenance."
+---
+
+This page answers the questions contributors and readers ask most often about the Hello World collection. If your question is not covered here, open an issue on the [GitHub repository](https://github.com/leachim6/hello-world) or check the [contributing guide](/contributing/how-to-contribute) for detailed contribution instructions.
+
+<AccordionGroup>
+
+  <Accordion title="How many languages are in the collection?">
+    As of the latest count, the collection contains **1,009 languages**. The total is updated automatically: every time a new language is merged into the `main` branch, the GitHub Actions workflow runs `update_list.py` to regenerate the README, so the count in the repository header always reflects the current state.
+  </Accordion>
+
+  <Accordion title="What exactly must the program output?">
+    The program must output the string `Hello World` — exactly those two words, with that capitalization, separated by a single space, and nothing else. Specifically:
+
+    - No punctuation variants such as `Hello, World!` or `hello world`
+    - No extra output before or after the string
+    - A trailing newline is acceptable only when the language or runtime makes it unavoidable
+
+    If you run the program and the output differs in any way from `Hello World`, the PR will be rejected.
+  </Accordion>
+
+  <Accordion title="Can I add a language that already exists in the collection?">
+    Only if the new entry represents a **meaningfully distinct variant**. Acceptable reasons to add a second entry for the same language include:
+
+    - A different compilation target or hardware architecture (for example, a new Assembly dialect for a different CPU)
+    - A different major framework that produces a structurally different program (for example, a web framework vs. a CLI program in the same language)
+    - A different major version with incompatible syntax
+
+    Submissions that are minor stylistic variations of an existing entry — different variable names, reordered lines, alternative print functions — will be rejected as duplicates.
+  </Accordion>
+
+  <Accordion title="How do I test my Hello World program?">
+    Run the program locally and confirm its output is exactly `Hello World`. If you do not have the runtime installed, [tio.run](https://tio.run) supports hundreds of languages and lets you test programs in your browser without installing anything.
+
+    ```bash
+    # Example: testing a Python file
+    python3 my_language/HelloWorld.py
+    ```
+
+    The output must be precisely `Hello World`. Pipe through `cat -A` or a hex dump if you want to verify there are no hidden characters or unexpected newlines.
+  </Accordion>
+
+  <Accordion title="What if my language has special characters in its name?">
+    Windows does not permit certain characters in file names. If your language name contains any of the following characters, substitute them using the table below before naming your file.
+
+    | Original character | Substitute |
+    |:-:|:-:|
+    | `/` | `∕` |
+    | `\` | `＼` |
+    | `:` | `˸` |
+    | `*` | `∗` |
+    | `?` | `？` |
+    | `"` | `＂` |
+    | `<` | `﹤` |
+    | `>` | `﹥` |
+    | `\|` | `❘` |
+
+    For the full naming conventions — including how to handle abbreviations and spacing — see [naming conventions](/contributing/naming-conventions).
+  </Accordion>
+
+  <Accordion title="Why was my PR rejected?">
+    The most common reasons for rejection are:
+
+    - **Duplicate language** — the language already exists in the collection and the new entry is not a distinct enough variant
+    - **Wrong output** — the program prints something other than `Hello World` (extra punctuation, wrong capitalization, additional lines)
+    - **File naming does not follow conventions** — abbreviations are too aggressive or too loose, hyphens or underscores used instead of spaces, or special characters not substituted correctly
+    - **Conflict of interest not disclosed** — if you are an author, endorser, or internal contributor to the language you are adding, you must disclose this and provide external sources demonstrating notability; undisclosed conflicts will result in rejection
+
+    Review the [contributing guide](/contributing/how-to-contribute) carefully before submitting.
+  </Accordion>
+
+  <Accordion title="Who maintains this collection?">
+    The collection was created and is primarily maintained by **leachim6** (Michael Leahy), with contributions from the broader open-source community. The project is licensed under the **MIT License**, which means you are free to use, copy, modify, and distribute the code with attribution. Community contributors are listed in the repository's commit history and pull request log.
+  </Accordion>
+
+  <Accordion title="How do I run a Hello World program locally?">
+    Clone the repository, navigate to the directory for the language you want, and run the file with the appropriate interpreter or compiler.
+
+    ```bash
+    # Clone the repository
+    git clone https://github.com/leachim6/hello-world.git
+    cd hello-world
+
+    # Navigate to the language directory (example: Python 3)
+    cd p
+
+    # Run the file with the appropriate tool
+    python3 "Python 3.py"
+    ```
+
+    Each file uses a standard extension for its language (`.py`, `.rb`, `.go`, `.rs`, etc.), so you can identify the required runtime from the file name. If you are unsure which interpreter or compiler to use, search the language name alongside "how to run" or consult [tio.run](https://tio.run) for online execution.
+  </Accordion>
+
+  <Accordion title="Is there an automated way to update the README?">
+    Yes. The script `update_list.py` at the root of the repository scans the directory structure and regenerates the Languages section of `readme.md`. You do not need to run it manually — a GitHub Actions workflow triggers it automatically on every push to the `main` branch, so the README always stays in sync with the actual files in the repository.
+
+    If you are working on the project locally and want to preview the updated list before pushing, you can run:
+
+    ```bash
+    python3 update_list.py
+    ```
+
+    This rewrites the Languages section in place between the `<!--Languages start-->` and `<!--Languages end-->` comment markers.
+  </Accordion>
+
+  <Accordion title="What counts as an 'esoteric' language?">
+    An esoteric language (also called an "esolang") is a programming language created primarily for fun, experimentation, artistic expression, or to prove a theoretical point — rather than for practical software development. Common characteristics include:
+
+    - Deliberately minimal or unusual instruction sets (Brainfuck's eight commands)
+    - Unconventional program representations (Piet's image-based programs, Chef's recipe syntax)
+    - Theatrical or humorous syntax (Shakespeare, ArnoldC, TrumpScript)
+    - Extreme difficulty as a design goal (Malbolge)
+
+    The Hello World collection does not restrict entries to "serious" languages. Esoteric languages are welcome and make up a significant and entertaining portion of the collection.
+  </Accordion>
+
+</AccordionGroup>

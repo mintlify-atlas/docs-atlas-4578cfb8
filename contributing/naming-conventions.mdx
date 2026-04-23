@@ -1,0 +1,64 @@
+---
+title: "File naming conventions for the Hello World collection"
+description: "How to name and place Hello World files correctly: directory structure, language name rules, and the Windows-safe character substitution table."
+---
+
+Consistent file naming is what makes it possible for the `update_list.py` script to generate the README automatically and for the collection to remain navigable across thousands of entries. A file with the wrong name or in the wrong directory will either break the listing or duplicate an existing language — so getting this right before you open a pull request matters.
+
+## Directory structure
+
+Files are organized into single-letter subdirectories based on the first letter of the language name. The full path pattern is:
+
+```
+/<first-letter>/<LanguageName>.<extension>
+```
+
+Some examples:
+
+| Language | Path |
+|---|---|
+| Python | `p/Python.py` |
+| JavaScript | `j/JavaScript.js` |
+| Ruby | `r/Ruby.rb` |
+| Objective C | `o/Objective C.m` |
+| CSS | `c/CSS.css` |
+
+The directory letter must be lowercase, and it must match the first letter of the language name as it will appear in the README.
+
+## Language name rules
+
+The filename stem (the part before the extension) becomes the display name shown in the README. Follow these rules to keep it consistent with the rest of the collection:
+
+- **Use the full name.** Don't abbreviate too aggressively: `JavaScript.js`, not `JS.js`.
+- **Don't over-expand.** Don't spell out acronyms that the language community doesn't use: `CSS.css`, not `Cascading Style Sheets.css`.
+- **Use spaces, not hyphens or underscores.** The separator between words must be a plain space: `Objective C.m`, not `Objective-C.m` or `Objective_C.m`.
+- **Use sentence case.** Capitalize the language name as it is conventionally written (e.g., `TypeScript`, `Visual Basic`).
+
+## Special character substitutions
+
+Some language names contain characters that Windows disallows in filenames (`/ \ : * ? " < > |`). Because the repository must be cloneable on Windows, these characters must be replaced with visually similar Unicode substitutes.
+
+| Original character | Substitute |
+|:---:|:---:|
+| `/` | `∕` (U+2215 DIVISION SLASH) |
+| `\` | `＼` (U+FF3C FULLWIDTH REVERSE SOLIDUS) |
+| `:` | `˸` (U+02F8 MODIFIER LETTER RAISED COLON) |
+| `*` | `∗` (U+2217 ASTERISK OPERATOR) |
+| `?` | `？` (U+FF1F FULLWIDTH QUESTION MARK) |
+| `"` | `＂` (U+FF02 FULLWIDTH QUOTATION MARK) |
+| `<` | `﹤` (U+FE64 SMALL LESS-THAN SIGN) |
+| `>` | `﹥` (U+FE65 SMALL GREATER-THAN SIGN) |
+| `\|` | `❘` (U+2758 LIGHT VERTICAL BAR) |
+
+The `update_list.py` script reverses these substitutions automatically when it generates the README, so the language name displayed to readers will show the original characters.
+
+## Case sensitivity
+
+Linux and macOS filesystems are case-sensitive; Windows is not. To avoid conflicts when contributors work across platforms:
+
+- Always match the exact casing of the language name as it appears in the README and in community convention.
+- Never rely on the filesystem to catch casing errors — a file named `python.py` and `Python.py` would coexist on Linux but collide on Windows.
+
+<Note>
+  If you are unsure how a language name is conventionally written, check the language's official website or its Wikipedia article before naming your file.
+</Note>

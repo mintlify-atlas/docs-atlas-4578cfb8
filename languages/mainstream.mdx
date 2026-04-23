@@ -1,0 +1,63 @@
+---
+title: "Mainstream Hello World programs: Python, C, JS, Rust, Go"
+description: "Hello World examples in widely-used languages — Python 3, C, JavaScript, Rust, and Go — with exact source code from the repository."
+---
+
+The Hello World collection includes hundreds of mainstream programming languages, from compiled systems languages like C and Rust to dynamically typed runtimes like Python and JavaScript. These are the languages you're most likely to encounter in production codebases, job listings, and university courses. Despite their differences in syntax, paradigm, and compilation model, each one expresses "Hello World" in just a few lines.
+
+## Hello World examples
+
+The five examples below are taken directly from the repository source files.
+
+<CodeGroup>
+
+```python p/Python 3.py
+#!/usr/bin/env python3
+print("Hello World")
+```
+
+```c c/C.c
+#include <stdio.h>
+
+int main(void) {
+	printf("Hello World\n");
+}
+```
+
+```javascript j/JavaScript.js
+console.log("Hello World");
+```
+
+```rust r/Rust.rs
+fn main() {
+    println!("Hello World");
+}
+```
+
+```go g/Go.go
+package main
+
+import "fmt"
+
+func main() {
+  fmt.Println("Hello World")
+}
+```
+
+</CodeGroup>
+
+## Finding each file in the repository
+
+Each file lives in a directory named after the first letter of the language:
+
+- **Python 3** → `p/Python 3.py`
+- **C** → `c/C.c`
+- **JavaScript** → `j/JavaScript.js`
+- **Rust** → `r/Rust.rs`
+- **Go** → `g/Go.go`
+
+To explore more mainstream languages in the same directories, browse `c/` for C++, C#, and Clojure; `j/` for Java and Julia; `p/` for PHP and Pascal; `r/` for Ruby; and `s/` for Swift and Scala.
+
+<Note>
+  The full collection is available at [github.com/leachim6/hello-world](https://github.com/leachim6/hello-world).
+</Note>

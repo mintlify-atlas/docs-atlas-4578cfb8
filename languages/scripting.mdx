@@ -1,0 +1,62 @@
+---
+title: "Scripting Hello World programs: Bash, Perl, Ruby and more"
+description: "Hello World in Bash, AWK, Perl, Ruby, PowerShell, and other scripting languages — run directly without a separate compilation step."
+---
+
+Scripting languages are interpreted at runtime, meaning you can run Hello World programs directly without a separate compilation step. The collection includes Hello World programs for all major scripting languages and shells, from POSIX classics like AWK to modern cross-platform shells like PowerShell.
+
+## Code examples
+
+<CodeGroup>
+
+```bash b/Bash.bash
+#!/bin/bash
+
+echo "Hello World"
+```
+
+```awk a/AWK.awk
+# awk -f awk.awk
+BEGIN { print "Hello World" }
+```
+
+```perl p/Perl.pl
+#!/usr/bin/perl
+print "Hello World\n";
+```
+
+```ruby r/Ruby.rb
+#!/usr/bin/env ruby
+print "Hello World"
+```
+
+```powershell p/PowerShell.ps1
+'Hello World'
+```
+
+</CodeGroup>
+
+## Running scripting Hello World programs
+
+Unlike compiled languages, scripting Hello World programs can be run directly with the interpreter:
+
+```bash
+# Bash
+bash b/Bash.bash
+
+# AWK
+awk -f a/AWK.awk
+
+# Perl
+perl p/Perl.pl
+
+# Ruby
+ruby r/Ruby.rb
+
+# PowerShell (cross-platform via pwsh)
+pwsh p/PowerShell.ps1
+```
+
+<Note>
+The collection also includes Hello World programs for shells like Zsh (`z/Z Shell.zsh`), Fish (`f/Fish.fish`), KSH (`k/KSH.ksh`), TCSH (`t/TCSH.tcsh`), and C Shell (`c/C Shell.csh`). Frameworks like Flask, Express, and FastAPI are also represented.
+</Note>

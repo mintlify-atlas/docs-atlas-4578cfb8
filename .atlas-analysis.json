@@ -1,0 +1,65 @@
+{
+  "projectType": "general",
+  "projectName": "Hello World",
+  "projectDescription": "A community-curated collection of \"Hello World\" programs in over 1,000 programming languages, from mainstream to esoteric.",
+  "theme": "palm",
+  "primaryColor": "#848c8e",
+  "lightColor": "#11161e",
+  "darkColor": "#cfd0d2",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Language Guide",
+            "pages": [
+              "languages/overview",
+              "languages/mainstream",
+              "languages/assembly",
+              "languages/esoteric",
+              "languages/scripting"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/how-to-contribute",
+              "contributing/naming-conventions",
+              "contributing/code-standards",
+              "contributing/conflict-of-interest"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/full-language-list",
+              "reference/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Over 1,009 Hello World programs across unique programming languages",
+    "Covers mainstream, esoteric, assembly, scripting, and functional languages",
+    "Community-driven with clear contribution guidelines",
+    "Alphabetically organized file structure for easy browsing",
+    "Automated README generation via Python script and GitHub Actions",
+    "Includes languages with special characters, emojis, and non-Latin scripts"
+  ],
+  "publicApiSurface": [
+    "update_list.py — regenerates the language list in README from directory structure",
+    "contributing.md — guidelines for adding new languages",
+    "Directory structure: /<letter>/<LanguageName>.<extension> for each language",
+    "GitHub Actions workflow: update_readme.yml — auto-updates README on push to main"
+  ]
+}

@@ -1,0 +1,47 @@
+---
+title: "Conflict of interest policy for Hello World contributors"
+description: "If you have a stake in a language you want to add, you must disclose it and cite independent notability sources before your pull request can be accepted."
+---
+
+The Hello World collection aims to be a neutral, community-curated reference. Because a language's inclusion in a widely-referenced repository can lend it credibility, the project enforces a conflict of interest policy to prevent contributors from using the collection to promote languages they have a personal or professional stake in. This policy applies to every pull request that adds a new language.
+
+## What is a conflict of interest?
+
+A conflict of interest exists when you have a non-neutral relationship with the language you are submitting. This includes, but is not limited to:
+
+- Being an **internal contributor** to the language's compiler, interpreter, or standard library.
+- Being **endorsed by or employed by** the organization or individual that created or maintains the language.
+- Having a **financial or reputational stake** in the language's adoption.
+
+If any of these apply to you, you have a conflict of interest and must follow the additional requirements below before your submission can be accepted.
+
+## What this means for submissions
+
+If you have a conflict of interest, you **cannot add the language** through a normal pull request. To have your submission considered, you must demonstrate the language's notability by citing **multiple external, independent sources** — that is, sources that were not written by you, your organization, or anyone else with a conflict of interest.
+
+A single source is not sufficient. The goal is to show that the language has genuine external recognition that exists independently of your involvement.
+
+## What counts as notability evidence?
+
+Independent evidence of notability includes:
+
+- **Community adoption** — active ecosystems, package registries, or forums not run by the language's creators
+- **Third-party articles and tutorials** — published by outlets or authors unaffiliated with the language project
+- **Stack Overflow presence** — a tagged question community with meaningful activity
+- **GitHub stars and forks** — on repositories not owned by the language's core team
+- **Academic papers or citations** — peer-reviewed work that references the language
+- **Inclusion in third-party language indexes** — such as the TIOBE Index or RedMonk rankings
+
+Evidence you produce yourself, or that comes from your organization's own documentation or marketing, does not count toward this requirement.
+
+## How to disclose
+
+If you have a conflict of interest, state it clearly in the **description of your pull request**. Explain your relationship to the language and list all external sources you are citing as notability evidence. Omitting this disclosure is grounds for immediate closure of the PR.
+
+A disclosure might look like:
+
+> I am a core contributor to the XYZ language compiler. I am disclosing this conflict of interest. The following independent sources demonstrate the language's notability: [source 1], [source 2], [source 3].
+
+<Warning>
+  Pull requests from contributors with a conflict of interest that do not include a clear disclosure and sufficient independent notability evidence may be closed without further review. If you are unsure whether your relationship qualifies as a conflict of interest, disclose it anyway — transparency is always better than omission.
+</Warning>

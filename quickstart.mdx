@@ -1,80 +1,102 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Get started with the Hello World language collection"
+description: "Learn how to find, read, and run any Hello World program from the 1,009-language collection, and how to add a missing language via pull request."
 ---
 
-## Get started in three steps
+This page walks you through four things: finding the program for your language, reading the source, running it locally after cloning the repository, and adding a language if yours isn't there yet.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Find your language">
+    Every file in the collection follows the same URL pattern on GitHub:
 
-### Step 1: Set up your local environment
+    ```
+    https://github.com/leachim6/hello-world/tree/main/<letter>/<LanguageName>.<extension>
+    ```
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    Replace `<letter>` with the first letter of the language name (lowercase) and `<LanguageName>.<extension>` with the exact filename. Here are a few concrete examples:
 
-### Step 2: Deploy your changes
+    | Language   | GitHub URL                                                                                      |
+    | ---------- | ----------------------------------------------------------------------------------------------- |
+    | Python 3   | `https://github.com/leachim6/hello-world/tree/main/p/Python 3.py`   |
+    | JavaScript | `https://github.com/leachim6/hello-world/tree/main/j/JavaScript.js` |
+    | Rust       | `https://github.com/leachim6/hello-world/tree/main/r/Rust.rs`       |
+    | Go         | `https://github.com/leachim6/hello-world/tree/main/g/Go.go`         |
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    You can also browse the [full language list](/reference/full-language-list) to find your language alphabetically.
+  </Step>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+  <Step title="View the source file">
+    Each file contains the simplest possible program that prints `Hello World` in that language — no user input, no extra output. Here are the real source files for five popular languages:
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    <CodeGroup>
 
-### Step 3: Go live
+    ```python Python 3.py
+    #!/usr/bin/env python3
+    print("Hello World")
+    ```
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    ```c C.c
+    #include <stdio.h>
 
-## Next steps
+    int main(void) {
+    	printf("Hello World\n");
+    }
+    ```
 
-Now that you have your docs running, explore these key features:
+    ```javascript JavaScript.js
+    console.log("Hello World");
+    ```
 
-<CardGroup cols={2}>
+    ```rust Rust.rs
+    fn main() {
+        println!("Hello World");
+    }
+    ```
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+    ```go Go.go
+    package main
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+    import "fmt"
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+    func main() {
+      fmt.Println("Hello World")
+    }
+    ```
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+    </CodeGroup>
+  </Step>
 
-</CardGroup>
+  <Step title="Run it locally">
+    Clone the repository to get all 1,009+ programs on your machine:
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+    ```bash
+    git clone https://github.com/leachim6/hello-world.git
+    ```
+
+    Then navigate to the folder for your language and run the file with the appropriate toolchain. For example, to run the Python 3 program:
+
+    ```bash
+    cd hello-world/p
+    python3 "Python 3.py"
+    ```
+
+    For C:
+
+    ```bash
+    cd hello-world/c
+    gcc C.c -o hello && ./hello
+    ```
+
+    The pattern is the same for every language — navigate to `<letter>/` and invoke the language's runtime or compiler on the file.
+  </Step>
+
+  <Step title="Add a missing language">
+    If your language isn't in the collection, you can add it. The requirements are straightforward: the file must be named after the language, placed in the correct letter directory, and contain the simplest program that prints `Hello World` exactly once.
+
+    See the [contribution guide](/contributing/how-to-contribute) for the full naming conventions, conflict-of-interest rules, and pull request process.
+  </Step>
+</Steps>
+
+<Tip>
+  You don't need to install a language's toolchain to try it out. Visit [tio.run](https://tio.run) to run code directly in your browser — it supports hundreds of languages from the collection, including many esoteric ones.
+</Tip>
